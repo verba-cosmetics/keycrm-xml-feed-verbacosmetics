@@ -101,7 +101,7 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(cream.get("available"), "false")
             self.assertEqual(cream.findtext("stock_quantity"), "0")
 
-    def test_eva_html_and_rozetka_plain(self):
+    def test_eva_html_and_rozetka_html(self):
         from tempfile import TemporaryDirectory
         from generate_rozetka import convert
         self.products[0]["description"] = "Крем & догляд.\n**Переваги продукту**\n- М'якість"
@@ -113,8 +113,13 @@ class FeedTests(unittest.TestCase):
             eva = ET.parse(path).getroot()
             self.assertIn("<strong>Переваги продукту</strong>", eva.findtext("./shop/offers/offer/description_ua"))
             rz = convert(eva).getroot()
-            self.assertIn("Крем & догляд.", rz.findtext("./shop/offers/offer/description_ua"))
-            self.assertNotIn("<p>", rz.findtext("./shop/offers/offer/description_ua"))
+            rz_description = rz.findtext("./shop/offers/offer/description_ua")
+            self.assertIn("<p>Крем &amp; догляд.</p>", rz_description)
+            self.assertIn("<strong>Переваги продукту</strong>", rz_description)
+            self.assertIn("<ul><li>М&#x27;якість</li></ul>", rz_description)
+            self.assertEqual(rz.findtext("./shop/offers/offer/description"), rz_description)
+            # Converting the deep copy must never alter EVA's description.
+            self.assertEqual(eva.findtext("./shop/offers/offer/description_ua"), rz_description)
 
     def test_eva_hand_care_catalog_parameters(self):
         root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
