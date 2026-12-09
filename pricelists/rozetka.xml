@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-09 04:10">
+<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-09 19:45">
   <shop>
     <name>Verba Cosmetics</name>
     <currencies>
@@ -9,9 +9,9 @@
       <category id="102">Блиски для губ</category>
     </categories>
     <offers>
-      <offer id="4" available="false">
+      <offer id="4" available="true">
         <price>490</price>
-        <stock_quantity>0</stock_quantity>
+        <stock_quantity>1781</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>101</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-11-16/Saxvf46izetHqZM9vZNeHOR0vMEt26Ax.png</picture>
