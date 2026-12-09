@@ -73,24 +73,20 @@ class FeedTests(unittest.TestCase):
         root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
         cream = root.find("./shop/offers/offer[@id='4']")
         self.assertIsNotNone(cream)
-        # Country of manufacture is published for Cashmere Dream even when
-        # no custom CRM attributes exist. No other attributes are invented.
-        self.assertEqual(
-            [(p.get("name"), p.text) for p in cream.findall("param")],
-            [("Країна виробництва", "Україна")],
-        )
+        params = {p.get("name"): p.text for p in cream.findall("param")}
+        self.assertEqual(params["Країна виробництва"], "Україна")
+        self.assertEqual(params["Об'єм"], "30")
+        self.assertGreaterEqual(len(params), 9)
         self.assertEqual(cream.get("available"), "false")
         self.assertEqual(cream.findtext("stock_quantity"), "0")
 
     def test_direct_fields_and_plain_description(self):
-        self.products[0]["description"] = "Крем для рук.\n**Переваги продукту**\n- Зволоження\nСклад: Aqua"
-        self.products[0]["custom_fields"].append({"uuid": "TEST_ACTIVE", "value": ["Гліцерин", "Алантоїн"]})
-        root = g.render_feed(self.categories, self.products, self.offers, self.stocks,
-                             [{"uuid": "TEST_ACTIVE", "name": "Активний компонент"}]).getroot()
+        self.products[0]["description"] = "OLD CRM DESCRIPTION THAT MUST NOT LEAK"
+        root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
         cream = root.find("./shop/offers/offer[@id='4']")
-        self.assertEqual(cream.findtext("description_ua"), self.products[0]["description"])
-        self.assertEqual(cream.find("./param[@name='Вид']").text, "Крем для рук")
-        self.assertEqual(cream.find("./param[@name='Активний компонент']").text, "Гліцерин, Алантоїн")
+        self.assertIn("Інтенсивне зволоження", cream.findtext("description_ua"))
+        self.assertNotIn("OLD CRM DESCRIPTION", cream.findtext("description_ua"))
+        self.assertIn("Гіалуронова кислота", cream.find("./param[@name='Активний компонент']").text)
         self.assertIsNone(cream.find("./param[@name='Склад']"))
 
     def test_disabled_marketplace_and_missing_toggle(self):
@@ -104,22 +100,19 @@ class FeedTests(unittest.TestCase):
     def test_eva_html_and_rozetka_html(self):
         from tempfile import TemporaryDirectory
         from generate_rozetka import convert
-        self.products[0]["description"] = "Крем & догляд.\n**Переваги продукту**\n- М'якість"
         tree = g.render_feed(self.categories, self.products, self.offers, self.stocks)
         with TemporaryDirectory() as directory:
             path = Path(directory) / "eva.xml"
             g.write_eva_xml(tree, path)
             self.assertIn("<![CDATA[", path.read_text(encoding="utf-8"))
             eva = ET.parse(path).getroot()
-            self.assertIn("<strong>Переваги продукту</strong>", eva.findtext("./shop/offers/offer/description_ua"))
+            html = eva.findtext("./shop/offers/offer/description_ua")
+            self.assertIn("<strong>Переваги продукту</strong>", html)
+            self.assertIn("<strong>Активні компоненти</strong>", html)
+            self.assertIn("<ul><li>", html)
             rz = convert(eva).getroot()
-            rz_description = rz.findtext("./shop/offers/offer/description_ua")
-            self.assertIn("<p>Крем &amp; догляд.</p>", rz_description)
-            self.assertIn("<strong>Переваги продукту</strong>", rz_description)
-            self.assertIn("<ul><li>М&#x27;якість</li></ul>", rz_description)
-            self.assertEqual(rz.findtext("./shop/offers/offer/description"), rz_description)
-            # Converting the deep copy must never alter EVA's description.
-            self.assertEqual(eva.findtext("./shop/offers/offer/description_ua"), rz_description)
+            self.assertEqual(rz.findtext("./shop/offers/offer/description_ua"), html)
+            self.assertEqual(rz.findtext("./shop/offers/offer/description"), html)
 
     def test_eva_hand_care_catalog_parameters(self):
         root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
@@ -131,6 +124,27 @@ class FeedTests(unittest.TestCase):
             gloss = root.find(f"./shop/offers/offer[@id='{offer_id}']")
             self.assertEqual(gloss.find("./param[@name=\"Об'єм\"]").text, "15")
             self.assertIsNone(gloss.find("./param[@name='Країна виробництва']"))
+
+    def test_all_three_curated_cards_and_live_fields(self):
+        root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
+        expected = {
+            "4": ("Cashmere Dream", "490", "8", "true"),
+            "3": ("Coconut Paradise", "850", "0", "false"),
+            "1": ("Crystal Caramel", "850", "5", "true"),
+        }
+        for offer_id, (model, price, stock, availability) in expected.items():
+            node = root.find(f"./shop/offers/offer[@id='{offer_id}']")
+            self.assertIn(model, node.findtext("name_ua"))
+            self.assertEqual(node.findtext("price"), price)
+            self.assertEqual(node.findtext("stock_quantity"), stock)
+            self.assertEqual(node.get("available"), availability)
+            self.assertTrue(node.findall("picture"))
+            self.assertGreaterEqual(len(node.findall("param")), 9)
+            self.assertIn("Переваги продукту", node.findtext("description_ua"))
+            self.assertIn("Спосіб застосування", node.findtext("description_ua"))
+            self.assertLessEqual(len(node.findtext("name_ua")), 255)
+            for param in node.findall("param"):
+                self.assertLessEqual(len(param.text or ""), 255)
 
     def test_missing_images_prevent_publish(self):
         self.products[0].pop("attachments_data")
