@@ -91,8 +91,8 @@ class PromTests(unittest.TestCase):
         for n in range(12):
             ET.SubElement(offer, "picture").text = f"https://example.com/{n}.png"
         converted = generate_prom.convert(self.source.getroot()).getroot()
-        self.assertEqual(len(converted.findall("./shop/offers/offer/picture")), 10)
-        self.assertEqual(len(self.source.getroot().findall("./shop/offers/offer/picture")), 13)
+        self.assertEqual(len(converted.findall("./shop/offers/offer[@id='4']/picture")), 10)
+        self.assertEqual(len(self.source.getroot().findall("./shop/offers/offer[@id='4']/picture")), 13)
 
 
 if __name__ == "__main__":
