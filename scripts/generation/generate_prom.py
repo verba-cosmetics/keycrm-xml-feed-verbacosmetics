@@ -36,6 +36,21 @@ KEYWORDS_UA = {
     ),
 }
 MULTI_VALUE_PARAMS = {"Активний компонент", "Призначення", "Ефект"}
+# Prom-specific category parameters observed on public cosmetic listings.
+# Final portal-category filtering still requires the seller's category XML.
+PROM_CATEGORY_PARAMS = {
+    "BHCCD": {
+        "Тип засобу": "Крем",
+        "Область застосування": "Руки",
+        "Тип крему": "Захисний",
+    },
+    "LGC": {
+        "Тип відтінку та кольору": "Глянцевий",
+    },
+    "LGLECCPC": {
+        "Тип відтінку та кольору": "Глянцевий",
+    },
+}
 REQUIRED = ("price", "currencyId", "categoryId", "name", "name_ua",
             "description", "description_ua", "quantity_in_stock", "vendorCode")
 
@@ -96,6 +111,13 @@ def convert(root):
                 param.text = amount
             elif param.get("name") in MULTI_VALUE_PARAMS and param.text:
                 param.text = " | ".join(p.strip() for p in param.text.split(",") if p.strip())
+        # These additional aliases improve category matching versus generic
+        # "Вид"/"Ефект" labels, while leaving descriptive params intact.
+        for field_name, field_value in PROM_CATEGORY_PARAMS[sku].items():
+            if not any(p.get("name") == field_name for p in offer.findall("param")):
+                ET.SubElement(offer, "param", {"name": field_name}).text = field_value
+        if sku == "BHCCD":
+            ET.SubElement(offer, "country").text = "Україна"
         if len(offer.findall("param")) > 100:
             raise ValueError(f"Too many characteristics for SKU={sku}")
 
