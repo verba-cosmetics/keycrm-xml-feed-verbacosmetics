@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 from marketplace_fields import marketplace_fields, write_eva_xml
+from product_cards import card_for_sku
 
 BASE_URL = "https://openapi.keycrm.app/v1"
 OUTPUT = Path("pricelists/eva.xml")
@@ -173,13 +174,11 @@ def render_feed(categories, products, offers, stocks, custom_fields=None):
             raise ValueError(f"No public HTTPS image URL for {sku}; do not publish incomplete feed")
         quantity = by_stock.get(str(offer_id), available_stock(offer))
         enabled, params = marketplace_fields(product, custom_fields or [])
-        if cfg["category"] == "cream":
-            # Country is confirmed for Cashmere Dream, not inferred for glosses.
-            params["Країна виробництва"] = "Україна"
+        # Editorial attributes are maintained in one reviewed catalog file.
         if not enabled:
             quantity = 0
-        product_name = str(product.get("name") or cfg["name"]).strip()
-        product_description = str(product.get("description") or cfg["description"]).strip()
+        # KeyCRM manages operational data; public card content is SKU-specific.
+        product_name, product_description, params = card_for_sku(sku, params)
         if len(params) < 2:
             print(f"Warning: SKU {sku} has fewer than two configured marketplace characteristics")
         cat_id = FEED_CATEGORIES[cfg["category"]][0]

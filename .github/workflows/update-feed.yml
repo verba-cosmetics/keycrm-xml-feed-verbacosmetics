@@ -3,7 +3,7 @@ name: Update KeyCRM XML feed
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "0 */4 * * *"
 
 permissions:
   contents: write
@@ -29,12 +29,14 @@ jobs:
         run: python scripts/generation/generate_feed.py
       - name: Generate Rozetka XML
         run: python scripts/generation/generate_rozetka.py
+      - name: Generate Prom XML
+        run: python scripts/generation/generate_prom.py
       - name: Commit updated feeds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pricelists/eva.xml pricelists/rozetka.xml
+          git add pricelists/eva.xml pricelists/rozetka.xml pricelists/prom.xml
           git diff --cached --quiet || (
-            git commit -m "Update EVA and Rozetka XML feeds" &&
+            git commit -m "Update EVA, Rozetka and Prom XML feeds" &&
             git push
           )
