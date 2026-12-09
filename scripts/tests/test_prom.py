@@ -55,6 +55,13 @@ class PromTests(unittest.TestCase):
         self.assertIn(" | ", cream.find("./param[@name='Активний компонент']").text)
         self.assertIn(" | ", cream.find("./param[@name='Призначення']").text)
         self.assertEqual(cream.findtext("vendorCode"), "BHCCD")
+        self.assertEqual(cream.findtext("country"), "Україна")
+        self.assertEqual(cream.find("./param[@name='Тип засобу']").text, "Крем")
+        self.assertEqual(cream.find("./param[@name='Область застосування']").text, "Руки")
+        self.assertEqual(cream.find("./param[@name='Тип крему']").text, "Захисний")
+        gloss = converted.find("./shop/offers/offer[@id='3']")
+        self.assertEqual(gloss.find("./param[@name='Тип відтінку та кольору']").text, "Глянцевий")
+        self.assertIsNone(gloss.find("country"))
 
     def test_disabled_stock_never_reappears(self):
         self.fixture.products[0]["custom_fields"][0]["value"] = False
