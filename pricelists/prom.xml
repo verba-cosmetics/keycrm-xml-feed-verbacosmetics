@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-10 10:47">
+<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-11 07:37">
   <shop>
     <name>Verba Cosmetics</name>
     <currencies>
@@ -11,7 +11,7 @@
     <offers>
       <offer id="4" available="true">
         <price>490</price>
-        <stock_quantity>1768</stock_quantity>
+        <stock_quantity>1737</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>101</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-11-16/Saxvf46izetHqZM9vZNeHOR0vMEt26Ax.png</picture>
@@ -36,7 +36,7 @@
         <param name="Спосіб застосування">Нанести на чисту шкіру рук і розподілити до поглинання.</param>
         <name>Крем для рук Verba Cosmetics Cashmere Dream бар'єрний парфумований з гіалуроновою кислотою 30 мл</name>
         <description><![CDATA[<p>Інтенсивне зволоження, живлення та захист шкіри рук — із парфумованим бар&#x27;єрним кремом Cashmere Dream від Verba Cosmetics, косметичного бренду Юлії Верби.</p><p>Формула з 4D-гіалуроновою кислотою, гідрогенізованим лецитином та комплексом доглядових компонентів допомагає підтримувати природний захисний бар&#x27;єр шкіри, зменшувати відчуття сухості й стягнутості. Крем пом&#x27;якшує шкіру рук і дарує їй гладкість та комфорт, залишаючи ніжний парфумований аромат.</p><p><strong>Переваги продукту</strong></p><ul><li>Зволожує та пом&#x27;якшує шкіру рук.</li><li>Допомагає підтримувати захисний бар&#x27;єр і запобігати втраті вологи.</li><li>Сприяє зменшенню відчуття сухості та стягнутості.</li><li>Залишає шкіру ніжною та доглянутою.</li><li>Доповнює щоденний догляд багатогранним парфумованим ароматом.</li></ul><p><strong>Активні компоненти</strong></p><ul><li>4D-гіалуронова кислота — поєднання чотирьох форм гіалуронової кислоти для підтримання зволоженості шкіри.</li><li>Гідрогенізований лецитин — допомагає підтримувати природний ліпідний бар&#x27;єр.</li><li>Гліцерин та гідроксиетилсечовина — сприяють утриманню вологи.</li><li>Алантоїн — пом&#x27;якшує та заспокоює шкіру.</li></ul><p><strong>Ароматична композиція</strong></p><p>Витончене поєднання теплих мускусних, деревних і ніжних квіткових відтінків. Серед нот аромату — ваніль, амбра, кедр, пачулі, троянда, сандал, мускус, кокос та жасмин.</p><p><strong>Б&#x27;юті-поради</strong></p><p>Використовуйте крем після миття рук і протягом дня, коли шкірі потрібен додатковий комфорт. Перед сном приділіть особливу увагу сухим ділянкам рук та кутикулі.</p><p><strong>Спосіб застосування</strong></p><p>Нанесіть невелику кількість крему на чисту суху шкіру рук. Розподіліть легкими масажними рухами до поглинання. Використовуйте за потреби.</p><p><strong>Склад товару</strong></p><p>Aqua, Isopropyl Palmitate, Cetyl Palmitate, Cetearyl Alcohol, Glycerin, Glyceryl Stearate, Dimethicone, Bis-Diglyceryl Polyacyladipate-2, Diisostearyl Malate, Hydrogenated Lecithin, C12-16 Alcohols, Palmitic Acid, Parfum, Sodium Polyacrylate, Hydroxyethyl Urea, Acetamidoethoxyethanol, Triethyl Citrate, Allantoin, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Hyaluronic Acid, Pentylene Glycol, Ceteareth-20, Ceteareth-12, Pentaerythrityl Tetra-Di-t-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, Ethylhexylglycerin, Acetyl Cedrene, Tetramethyl acetyloctahydronaphthalenes, Hexyl cinnamal, Linalyl Acetate, Linalool.</p><p>Точний склад перевіряйте на упаковці продукту.</p>]]></description>
-        <quantity_in_stock>1768</quantity_in_stock>
+        <quantity_in_stock>1737</quantity_in_stock>
         <vendorCode>BHCCD</vendorCode>
         <keywords_ua>крем для рук Verba Cosmetics, крем для рук Cashmere Dream, бар'єрний крем для рук, парфумований крем для рук, крем для рук з гіалуроновою кислотою, зволожувальний крем для рук, крем для сухої шкіри рук, крем для рук 30 мл, крем для рук Юлії Верби</keywords_ua>
         <param name="Тип засобу">Крем</param>
