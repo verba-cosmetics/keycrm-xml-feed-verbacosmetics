@@ -83,6 +83,61 @@ class RozetkaTests(unittest.TestCase):
         converted = convert(source).getroot()
         self.assertEqual(converted.find("./shop/offers/offer[@id='4']/param[@name=\"Об'єм\"]").text, "30 мл")
 
+    def test_curated_category_ids_for_all_three_skus(self):
+        import generate_feed
+        import test_feed
+        fixture = test_feed.FeedTests(methodName="test_eva_structure_and_stock")
+        fixture.setUp()
+        eva = generate_feed.render_feed(
+            fixture.categories, fixture.products, fixture.offers, fixture.stocks
+        ).getroot()
+        rz = convert(eva).getroot()
+        checks = {
+            "4": {
+                "Вид": ("201883", "2371837", "Крем"),
+                "Об'єм": ("199674", "2189058", "30 мл"),
+                "Особливості": ("201889", "5312251", "Парфумований"),
+                "Призначення": ("201901", "2372077", "Зволожувальний"),
+                "Країна-виробник товару": ("98900", "544338", "Україна"),
+                "Кількість в упаковці": ("92802", "475520", "1"),
+            },
+            "3": {
+                "Вид": ("216729", "2846565", "Глянцева"),
+                "Об'єм": ("199674", "2189034", "15 мл"),
+                "Формат": ("216757", "2846418", "Тюбик"),
+            },
+            "1": {
+                "Вид": ("216729", "2846565", "Глянцева"),
+                "Об'єм": ("199674", "2189034", "15 мл"),
+                "Особливості": ("56062", "2846894", "З блискітками"),
+                "Домішки": ("200732", "5320015", "Жожоба"),
+            },
+        }
+        for offer_id, expected in checks.items():
+            offer = rz.find(f"./shop/offers/offer[@id='{offer_id}']")
+            for field, (paramid, valueid, value) in expected.items():
+                node = offer.find(f"./param[@name='{field}']")
+                self.assertIsNotNone(node, (offer_id, field))
+                self.assertEqual(
+                    (node.get("paramid"), node.get("valueid"), node.text),
+                    (paramid, valueid, value),
+                )
+            for param in offer.findall("param"):
+                self.assertIsNotNone(param.get("paramid"))
+                if param.get("name") != "Спосіб застосування":
+                    self.assertIsNotNone(param.get("valueid"))
+                self.assertLessEqual(len(param.text or ""), 255)
+            self.assertEqual(len(offer.findall("param[@name='Ефект']")), 0)
+            self.assertEqual(len(offer.findall("param[@name='Активний компонент']")), 0)
+        cream = rz.find("./shop/offers/offer[@id='4']")
+        self.assertEqual(
+            cream.find("./param[@name='Спосіб застосування']").get("paramid"),
+            "69438",
+        )
+        self.assertIsNone(rz.find("./shop/offers/offer[@id='3']/param[@name='Країна-виробник товару']"))
+        # EVA source remains untouched, including its editorial parameters.
+        self.assertIsNotNone(eva.find("./shop/offers/offer[@id='4']/param[@name='Ефект']"))
+
     def test_bad_image_rejected(self):
         root = ET.fromstring(SOURCE)
         root.find("./shop/offers/offer/picture").text = "https://example.com/a+b.png"
