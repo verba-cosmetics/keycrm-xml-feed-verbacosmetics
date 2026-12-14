@@ -125,6 +125,34 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(gloss.find("./param[@name=\"Об'єм\"]").text, "15")
             self.assertIsNone(gloss.find("./param[@name='Країна виробництва']"))
 
+    def test_eva_attribute_ids_and_exported_values(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "eva.xml"
+            g.write_eva_xml(g.render_feed(self.categories, self.products, self.offers, self.stocks), destination)
+            root = ET.parse(destination).getroot()
+            cream = root.find("./shop/offers/offer[@id='4']")
+            self.assertEqual(
+                [(p.get("name"), p.get("paramid"), p.text) for p in cream.findall("param") if p.get("paramid")],
+                [("Вид", "100039", "Крем для рук"), ("Об'єм", "100050", "30")],
+            )
+            for offer_id in ("3", "1"):
+                gloss = root.find(f"./shop/offers/offer[@id='{offer_id}']")
+                params = {p.get("name"): p for p in gloss.findall("param")}
+                self.assertEqual(params["Вид"].get("paramid"), "100039")
+                self.assertEqual(params["Ефект"].get("paramid"), "100051")
+                self.assertEqual(params["Ефект"].text, "Глянцевий")
+                self.assertEqual(params["Призначення"].get("paramid"), "100047")
+                self.assertEqual(params["Текстура"].get("paramid"), "100071")
+                self.assertEqual(params["Тип упаковки"].get("paramid"), "100049")
+                self.assertNotIn("Об'єм", params)  # Not defined for this category in the export.
+                self.assertTrue(all(p.get("valueid") is None for p in params.values()))
+                if offer_id == "1":
+                    self.assertEqual(params["Особливості"].text, "З блискітками")
+                    self.assertEqual(params["Особливості"].get("paramid"), "100090")
+                else:
+                    self.assertNotIn("Особливості", params)
+
     def test_eva_category_ids_from_uploaded_catalog(self):
         root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
         categories = root.findall("./shop/categories/category")
