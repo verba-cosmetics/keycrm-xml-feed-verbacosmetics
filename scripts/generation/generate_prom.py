@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
 from marketplace_fields import format_description
+from prom_category_attributes import apply_prom_category_attributes
 
 SOURCE = Path("pricelists/eva.xml")
 OUTPUT = Path("pricelists/prom.xml")
@@ -35,24 +36,8 @@ KEYWORDS_UA = {
         "мерехтливий блиск для губ, блиск для губ 15 мл, блиск для губ Юлії Верби"
     ),
 }
-MULTI_VALUE_PARAMS = {"Активний компонент", "Призначення", "Ефект"}
-# Prom-specific category parameters observed on public cosmetic listings.
-# Final portal-category filtering still requires the seller's category XML.
-PROM_CATEGORY_PARAMS = {
-    "BHCCD": {
-        "Тип засобу": "Крем",
-        "Область застосування": "Руки",
-        "Тип крему": "Захисний",
-    },
-    "LGC": {
-        "Тип відтінку та кольору": "Глянцевий",
-    },
-    "LGLECCPC": {
-        "Тип відтінку та кольору": "Глянцевий",
-    },
-}
 REQUIRED = ("price", "currencyId", "categoryId", "name", "name_ua",
-            "description", "description_ua", "quantity_in_stock", "vendorCode")
+            "description", "description_ua", "quantity_in_stock", "vendorCode", "portal_category_id")
 
 
 def convert(root):
@@ -100,22 +85,12 @@ def convert(root):
         ET.SubElement(offer, "vendorCode").text = sku
         ET.SubElement(offer, "keywords_ua").text = KEYWORDS_UA[sku]
 
-        # The Prom catalog uses units as an attribute, unlike EVA's numeric
-        # value or Rozetka's display value with a suffix.
+        # Match exact portal category IDs and names/values from Prom exports.
+        apply_prom_category_attributes(offer)
+        # Multi-select values in the category dictionary use the | delimiter.
         for param in offer.findall("param"):
-            if param.get("name") == "Об'єм":
-                amount = (param.text or "").strip()
-                if not amount.isdigit() or int(amount) <= 0:
-                    raise ValueError(f"Prom requires numerical volume for SKU={sku}")
-                param.set("unit", "мл")
-                param.text = amount
-            elif param.get("name") in MULTI_VALUE_PARAMS and param.text:
+            if param.get("name") == "Активний компонент" and param.text:
                 param.text = " | ".join(p.strip() for p in param.text.split(",") if p.strip())
-        # These additional aliases improve category matching versus generic
-        # "Вид"/"Ефект" labels, while leaving descriptive params intact.
-        for field_name, field_value in PROM_CATEGORY_PARAMS[sku].items():
-            if not any(p.get("name") == field_name for p in offer.findall("param")):
-                ET.SubElement(offer, "param", {"name": field_name}).text = field_value
         if sku == "BHCCD":
             ET.SubElement(offer, "country").text = "Україна"
         if len(offer.findall("param")) > 100:

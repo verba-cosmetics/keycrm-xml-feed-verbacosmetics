@@ -41,27 +41,41 @@ class PromTests(unittest.TestCase):
             self.assertEqual(prom.findtext("description"), prom.findtext("description_ua"))
             self.assertIn("<strong>Переваги продукту</strong>", prom.findtext("description"))
             self.assertTrue(prom.findall("picture"))
-            self.assertGreaterEqual(len(prom.findall("param")), 9)
+            self.assertGreaterEqual(len(prom.findall("param")), 8)
             self.assertIn("Verba Cosmetics", prom.findtext("keywords_ua"))
-            volume = prom.find("./param[@name=\"Об'єм\"]")
+            volume = next(p for p in prom.findall("param") if p.get("name") == "Об`єм")
             self.assertEqual(volume.get("unit"), "мл")
             self.assertIn(volume.text, {"15", "30"})
         self.assertIsNone(source_root.find("./shop/offers/offer/name"))
         self.assertIsNone(source_root.find("./shop/offers/offer/quantity_in_stock"))
 
-    def test_multi_value_format(self):
+    def test_prom_category_dictionary_matches_uploaded_exports(self):
+        from prom_category_attributes import PROM_STANDARD_PARAMS, PROM_PORTAL_CATEGORY
         converted = generate_prom.convert(self.source.getroot()).getroot()
+        for offer in converted.findall("./shop/offers/offer"):
+            sku = offer.findtext("vendorCode")
+            self.assertEqual(offer.findtext("portal_category_id"), PROM_PORTAL_CATEGORY[sku])
+            params = offer.findall("param")
+            for name, value, unit in PROM_STANDARD_PARAMS[sku]:
+                matching = [p for p in params if p.get("name") == name]
+                self.assertEqual(len(matching), 1, (sku, name))
+                self.assertEqual(matching[0].text, value)
+                self.assertEqual(matching[0].get("unit"), unit)
+            # These names do not exist in either Prom category dictionary.
+            for name in ("Вид", "Об'єм", "Призначення", "Ефект", "Зона застосування"):
+                self.assertFalse(any(p.get("name") == name for p in params))
         cream = converted.find("./shop/offers/offer[@id='4']")
-        self.assertIn(" | ", cream.find("./param[@name='Активний компонент']").text)
-        self.assertIn(" | ", cream.find("./param[@name='Призначення']").text)
-        self.assertEqual(cream.findtext("vendorCode"), "BHCCD")
         self.assertEqual(cream.findtext("country"), "Україна")
         self.assertEqual(cream.find("./param[@name='Тип засобу']").text, "Крем")
         self.assertEqual(cream.find("./param[@name='Область застосування']").text, "Руки")
         self.assertEqual(cream.find("./param[@name='Тип крему']").text, "Захисний")
-        gloss = converted.find("./shop/offers/offer[@id='3']")
-        self.assertEqual(gloss.find("./param[@name='Тип відтінку та кольору']").text, "Глянцевий")
-        self.assertIsNone(gloss.find("country"))
+        self.assertIn(" | ", cream.find("./param[@name='Призначення і результат']").text)
+        self.assertIn(" | ", cream.find("./param[@name='Активний компонент']").text)
+        coconut = converted.find("./shop/offers/offer[@id='3']")
+        self.assertEqual(coconut.find("./param[@name='Тип відтінку та кольору']").text, "Глянцевий")
+        self.assertIsNone(coconut.find("country"))
+        caramel = converted.find("./shop/offers/offer[@id='1']")
+        self.assertEqual(caramel.find("./param[@name='Колір та відтінок засобу для губ']").text, "З блискітками")
 
     def test_disabled_stock_never_reappears(self):
         self.fixture.products[0]["custom_fields"][0]["value"] = False
