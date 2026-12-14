@@ -20,8 +20,8 @@ VENDOR = "Verba Cosmetics"
 
 # Stable local feed category IDs + verified EVA marketplace category IDs.
 FEED_CATEGORIES = {
-    "cream": ("101", "Догляд за руками", "115053"),
-    "gloss": ("102", "Блиск для губ", "100528"),
+    "cream": ("101", "Креми для рук", "115053"),
+    "gloss": ("102", "Блиски для губ", "100528"),
 }
 
 # SKU selection and marketplace category IDs are the only product mappings kept
