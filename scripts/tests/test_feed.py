@@ -125,6 +125,19 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(gloss.find("./param[@name=\"Об'єм\"]").text, "15")
             self.assertIsNone(gloss.find("./param[@name='Країна виробництва']"))
 
+    def test_eva_category_ids_from_uploaded_catalog(self):
+        root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
+        categories = root.findall("./shop/categories/category")
+        self.assertEqual(
+            [(c.get("id"), c.get("eva_id")) for c in categories],
+            [("101", "115053"), ("102", "100528")],
+        )
+        # Offer group IDs are intentionally stable.
+        self.assertEqual(
+            [n.findtext("categoryId") for n in root.findall("./shop/offers/offer")],
+            ["101", "102", "102"],
+        )
+
     def test_all_three_curated_cards_and_live_fields(self):
         root = g.render_feed(self.categories, self.products, self.offers, self.stocks).getroot()
         expected = {
