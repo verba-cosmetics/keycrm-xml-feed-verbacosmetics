@@ -9,6 +9,7 @@ from xml.dom import minidom
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 from marketplace_fields import format_description
+from rozetka_attributes import apply_rozetka_attributes
 
 SOURCE = Path("pricelists/eva.xml")
 OUTPUT = Path("pricelists/rozetka.xml")
@@ -39,6 +40,8 @@ def convert(root):
         for param in offer.findall("param"):
             if param.get("name") == "Об'єм" and (param.text or "").isdigit():
                 param.text += " мл"
+        # Use the exact Rozetka product-category dictionary IDs.
+        apply_rozetka_attributes(offer)
         name_ua = (offer.findtext("name_ua") or "").strip()
         # EVA already contains safely escaped HTML. Keep its paragraphs/headings/
         # lists instead of flattening them into a single block of plain text.
@@ -67,7 +70,7 @@ def convert(root):
             raise ValueError(f"Invalid stock/price for offer {offer_id}")
         if offer.get("available") != str(stock > 0).lower():
             raise ValueError(f"Availability mismatch for offer {offer_id}")
-        # Only export characteristics actually present in KeyCRM.
+        # Verify URLs independently of category-specific attribute mapping.
         for image in offer.findall("picture"):
             address = (image.text or "").strip()
             parsed = urlsplit(address)
