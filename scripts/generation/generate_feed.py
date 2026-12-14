@@ -18,10 +18,10 @@ OUTPUT = Path("pricelists/eva.xml")
 CATEGORY_NAME = "Продукти"
 VENDOR = "Verba Cosmetics"
 
-# Stable EVA feed category IDs. Set eva_id only after confirming EVA catalog IDs.
+# Stable local feed category IDs + verified EVA marketplace category IDs.
 FEED_CATEGORIES = {
-    "cream": ("101", "Креми для рук"),
-    "gloss": ("102", "Блиски для губ"),
+    "cream": ("101", "Креми для рук", "115053"),
+    "gloss": ("102", "Блиски для губ", "100528"),
 }
 
 # SKU selection and marketplace category IDs are the only product mappings kept
@@ -147,8 +147,8 @@ def render_feed(categories, products, offers, stocks, custom_fields=None):
     ET.SubElement(shop, "name").text = VENDOR
     ET.SubElement(shop, "currencies").append(ET.Element("currency", {"id": "UAH", "rate": "1"}))
     groups = ET.SubElement(shop, "categories")
-    for cat_id, name in FEED_CATEGORIES.values():
-        ET.SubElement(groups, "category", {"id": cat_id}).text = name
+    for cat_id, name, eva_id in FEED_CATEGORIES.values():
+        ET.SubElement(groups, "category", {"id": cat_id, "eva_id": eva_id}).text = name
     listing = ET.SubElement(shop, "offers")
     seen_ids, seen_skus = set(), set()
     for offer in offers:
