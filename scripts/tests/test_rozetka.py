@@ -116,7 +116,7 @@ class RozetkaTests(unittest.TestCase):
         for offer_id, expected in checks.items():
             offer = rz.find(f"./shop/offers/offer[@id='{offer_id}']")
             for field, (paramid, valueid, value) in expected.items():
-                node = offer.find(f"./param[@name='{field}']")
+                node = next((p for p in offer.findall("param") if p.get("name") == field), None)
                 self.assertIsNotNone(node, (offer_id, field))
                 self.assertEqual(
                     (node.get("paramid"), node.get("valueid"), node.text),
