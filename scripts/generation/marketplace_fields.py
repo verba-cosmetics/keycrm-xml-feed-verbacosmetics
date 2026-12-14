@@ -3,6 +3,7 @@ from html import escape
 from html.parser import HTMLParser
 from xml.dom import minidom
 import xml.etree.ElementTree as ET
+from eva_attributes import adapt_eva_tree
 
 def fields(entity):
     raw = entity.get("custom_fields") or []
@@ -76,7 +77,7 @@ def format_description(text):
     return "".join(output)
 
 def write_eva_xml(tree, path):
-    doc = minidom.parseString(ET.tostring(tree.getroot(), encoding="utf-8"))
+    doc = minidom.parseString(ET.tostring(adapt_eva_tree(tree.getroot()), encoding="utf-8"))
     for node in doc.getElementsByTagName("description_ua"):
         plain = "".join(child.data for child in node.childNodes if child.nodeType in (child.TEXT_NODE, child.CDATA_SECTION_NODE))
         while node.firstChild:
