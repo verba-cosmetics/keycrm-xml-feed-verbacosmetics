@@ -43,7 +43,7 @@ class PromTests(unittest.TestCase):
             self.assertTrue(prom.findall("picture"))
             self.assertGreaterEqual(len(prom.findall("param")), 8)
             self.assertIn("Verba Cosmetics", prom.findtext("keywords_ua"))
-            volume = prom.find("./param[@name=\"Об'єм\"]")
+            volume = next(p for p in prom.findall("param") if p.get("name") == "Об`єм")
             self.assertEqual(volume.get("unit"), "мл")
             self.assertIn(volume.text, {"15", "30"})
         self.assertIsNone(source_root.find("./shop/offers/offer/name"))
