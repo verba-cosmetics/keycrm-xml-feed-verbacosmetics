@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-20 00:52">
+<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-20 06:27">
   <shop>
     <name>Verba Cosmetics</name>
     <currencies>
@@ -40,7 +40,7 @@
       </offer>
       <offer id="3" available="true">
         <price>850</price>
-        <stock_quantity>7023</stock_quantity>
+        <stock_quantity>7022</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>102</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-12-09/BdDNn9rrommrpEu45wt2FnZZlz8miOMw.png</picture>
@@ -55,7 +55,7 @@
         <param name="Тип упаковки" paramid="100049">Туба</param>
         <name>Блиск для губ глянцевий Verba Cosmetics Coconut Paradise з пептидами та вітаміном C, 15 мл</name>
         <description><![CDATA[<p>Coconut Paradise від Verba Cosmetics — доглядовий блиск для губ із косметичної лінійки Юлії Верби. Виразний глянцевий фініш поєднується з комфортним щоденним доглядом: губи виглядають гладенькими, доглянутими та сяйливими.</p><p>Формула з пептидами та вітаміном C доповнює декоративний ефект доглядом. Блиск можна використовувати як самостійний акцент у макіяжі або наносити поверх помади для підсилення сяйва.</p><p><strong>Переваги продукту</strong></p><ul><li>Надає губам виразного глянцевого блиску.</li><li>Допомагає підтримувати м&#x27;якість і комфорт шкіри губ.</li><li>Поєднує декоративний ефект із повсякденним доглядом.</li><li>Підходить для самостійного нанесення та поверх помади.</li><li>Об&#x27;єм 15 мл — для тривалого використання у щоденній косметичці.</li></ul><p><strong>Активні компоненти</strong></p><p>Пептиди та вітамін C — доглядові компоненти формули Coconut Paradise.</p><p><strong>Б&#x27;юті-поради</strong></p><p>Нанесіть тонкий шар для акуратного природного блиску. Щоб зробити глянцевий фініш більш помітним, оновлюйте покриття протягом дня або поєднуйте блиск із улюбленим олівцем для губ.</p><p><strong>Спосіб застосування</strong></p><p>Нанесіть невелику кількість блиску на чисті губи та рівномірно розподіліть. За бажанням використовуйте поверх помади.</p><p><strong>Склад товару</strong></p><p>Актуальний повний склад INCI зазначений на упаковці продукту.</p>]]></description>
-        <quantity_in_stock>7023</quantity_in_stock>
+        <quantity_in_stock>7022</quantity_in_stock>
         <vendorCode>LGC</vendorCode>
         <keywords_ua>блиск для губ Verba Cosmetics, блиск для губ Coconut Paradise, блиск для губ з пептидами, блиск для губ з вітаміном C, глянцевий блиск для губ, доглядовий блиск для губ, блиск для губ 15 мл, блиск для губ Юлії Верби</keywords_ua>
         <portal_category_id>8210108</portal_category_id>
@@ -65,7 +65,7 @@
       </offer>
       <offer id="1" available="true">
         <price>850</price>
-        <stock_quantity>6962</stock_quantity>
+        <stock_quantity>6957</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>102</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-12-09/t8ziWe0RdMzkwv177ilEuTRGSzYZgtCp.png</picture>
@@ -81,7 +81,7 @@
         <param name="Тип упаковки" paramid="100049">Туба</param>
         <name>Блиск для губ з шиммером Verba Cosmetics Crystal Caramel глянцевий з пептидами та вітамінами C і E, 15 мл</name>
         <description><![CDATA[<p>Crystal Caramel від Verba Cosmetics — лімітований доглядовий блиск для губ із делікатним шиммером, створений у косметичній лінійці Юлії Верби. Він додає губам виразного глянцевого сяйва, а мерехтливі частинки делікатно підкреслюють їхній природний вигляд.</p><p>Живильна формула містить олію жожоба, гіалуронову кислоту, пептид Tripeptide-1 та вітаміни C і E. Поєднання доглядових компонентів допомагає підтримувати м&#x27;якість, гладкість і комфорт шкіри губ.</p><p><strong>Переваги продукту</strong></p><ul><li>Створює виразний глянцевий фініш із делікатним мерехтінням.</li><li>Допомагає підтримувати м&#x27;якість і доглянутий вигляд губ.</li><li>Легко оновлюється протягом дня.</li><li>Може використовуватися самостійно або поверх помади.</li><li>Лімітований відтінок Crystal Caramel, об&#x27;єм 15 мл.</li></ul><p><strong>Активні компоненти</strong></p><ul><li>Олія жожоба — сприяє пом&#x27;якшенню губ.</li><li>Гіалуронова кислота — підтримує зволоження.</li><li>Пептид Tripeptide-1 — доглядовий компонент формули.</li><li>Вітаміни C і E — компоненти з антиоксидантними властивостями.</li></ul><p><strong>Б&#x27;юті-поради</strong></p><p>Для природного сяйва розподіліть невелику кількість блиску по центру губ. Для більш виразного результату наносьте його поверх помади чи олівця у близькому відтінку.</p><p><strong>Спосіб застосування</strong></p><p>Нанесіть блиск рівномірним шаром на чисті губи. Оновлюйте покриття за потреби.</p><p><strong>Склад товару</strong></p><p>Hydrogenated Polyisobutene, Diisostearyl Malate, Octyldodecanol, Silica Dimethyl Silylate, Bis-Diglyceryl Polyacyladipate-2, Polyglyceryl-3 Azelate/Caprate/Caprylate/Stearate Crosspolymer, Simmondsia Chinensis (Jojoba) Seed Oil, Hydrogenated Castor Oil/Sebacic Acid Copolymer, Aroma (Flavor), Dipalmitoyl Hydroxyproline, Ascorbyl Tetraisopalmitate, Tocopheryl Acetate, Cera Alba (Beeswax), Synthetic Beeswax, Isohexadecane (and) Ethylene/Propylene/Styrene Copolymer, Butylene/Ethylene/Styrene Copolymer, Sodium Hyaluronate, Xanthan Gum, Phenoxyethanol, Tripeptide-1, Benzotriazolyl Dodecyl p-Cresol, Pentaerythrityl Tetra-Di-t-Butyl Hydroxyhydrocinnamate, Vanilin, Maltodextrin, Synthetic Fluorphlogopite, Kaolin, Tin Oxide, Mica, CI 77891 (Titanium Dioxide), CI 77742 (Manganese Violet), CI 77491 (Iron Oxides), CI 77499 (Iron Oxides), CI 75470 (Carmine).</p><p>Точний склад перевіряйте на упаковці продукту.</p>]]></description>
-        <quantity_in_stock>6962</quantity_in_stock>
+        <quantity_in_stock>6957</quantity_in_stock>
         <vendorCode>LGLECCPC</vendorCode>
         <keywords_ua>блиск для губ Verba Cosmetics, блиск для губ Crystal Caramel, блиск для губ з шиммером, блиск з пептидами, блиск для губ з вітаміном C, сяючий блиск для губ, мерехтливий блиск для губ, блиск для губ 15 мл, блиск для губ Юлії Верби</keywords_ua>
         <portal_category_id>8210108</portal_category_id>
