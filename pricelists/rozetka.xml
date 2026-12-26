@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-26 16:47">
+<?xml version="1.0" encoding="utf-8"?><yml_catalog date="2026-12-26 21:59">
   <shop>
     <name>Verba Cosmetics</name>
     <currencies>
@@ -11,7 +11,7 @@
     <offers>
       <offer id="4" available="true">
         <price>490</price>
-        <stock_quantity>746</stock_quantity>
+        <stock_quantity>725</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>101</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-11-16/Saxvf46izetHqZM9vZNeHOR0vMEt26Ax.png</picture>
@@ -33,7 +33,7 @@
       </offer>
       <offer id="3" available="true">
         <price>850</price>
-        <stock_quantity>6441</stock_quantity>
+        <stock_quantity>6418</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>102</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-12-09/BdDNn9rrommrpEu45wt2FnZZlz8miOMw.png</picture>
@@ -53,7 +53,7 @@
       </offer>
       <offer id="1" available="true">
         <price>850</price>
-        <stock_quantity>6084</stock_quantity>
+        <stock_quantity>6050</stock_quantity>
         <currencyId>UAH</currencyId>
         <categoryId>102</categoryId>
         <picture>https://byverba.api.keycrm.app/file-storage/thumbnails/byverba/uploads/2026-12-09/t8ziWe0RdMzkwv177ilEuTRGSzYZgtCp.png</picture>
